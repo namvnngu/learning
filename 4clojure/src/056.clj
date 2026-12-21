@@ -1,9 +1,9 @@
 (defn m-distinct [coll]
   (reduce
    (fn [acc val]
-         (if (contains? (set acc) val)
-           acc
-           (conj acc val)))
+     (if (contains? (set acc) val)
+       acc
+       (conj acc val)))
    []
    coll))
 

@@ -1,10 +1,10 @@
 (defn m-lcm [& args]
   (letfn [(gcd [a b]
-               (if (zero? b)
-                 a
-                 (gcd b (mod a b))))
+            (if (zero? b)
+              a
+              (gcd b (mod a b))))
           (lcm [a b]
-               (/ (* a b) (gcd a b)))]
+            (/ (* a b) (gcd a b)))]
     (reduce lcm args)))
 
 (== (m-lcm 2 3) 6)

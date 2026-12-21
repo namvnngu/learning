@@ -1,11 +1,11 @@
 (defn m-pascal-triangle [n]
   (letfn [(pascal-triangle
-           [i n]
-           (if (or (= i 0) (= i (dec n)))
-             1
-             (+
-              (pascal-triangle (dec i) (dec n))
-              (pascal-triangle i (dec n)))))]
+            [i n]
+            (if (or (= i 0) (= i (dec n)))
+              1
+              (+
+               (pascal-triangle (dec i) (dec n))
+               (pascal-triangle i (dec n)))))]
     (map #(pascal-triangle % n) (range 0 n))))
 
 (= (m-pascal-triangle 1) [1])

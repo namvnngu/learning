@@ -1,8 +1,8 @@
 (defn smaller-square? [coll]
   (letfn [(ss? [n]
-               (let [x (map (comp read-string str) (str n))
-                     s (reduce (fn [acc val] (+ acc (* val val))) 0 x)]
-                 (< n s)))]
+            (let [x (map (comp read-string str) (str n))
+                  s (reduce (fn [acc val] (+ acc (* val val))) 0 x)]
+              (< n s)))]
     (count (filter ss? coll))))
 
 (= 8 (smaller-square? (range 10)))

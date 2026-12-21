@@ -1,6 +1,6 @@
 (defn m-map [f coll]
   (if (empty? coll) '()
-    (lazy-seq (cons (f (first coll)) (m-map f (rest coll))))))
+      (lazy-seq (cons (f (first coll)) (m-map f (rest coll))))))
 
 (= [3 4 5 6 7]
    (m-map inc [2 3 4 5 6]))

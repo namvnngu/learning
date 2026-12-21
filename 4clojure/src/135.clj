@@ -1,6 +1,6 @@
 (defn m-calc-infix [& args]
   (reduce
-   (fn [acc val] 
+   (fn [acc val]
      (if (fn? val)
        (partial val acc)
        (acc val)))

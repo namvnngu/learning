@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+echo "[Clojure] Formatting files..."
+
+cljfmt fix .
+
+echo "[Clojure] Done!"

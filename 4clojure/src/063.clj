@@ -1,8 +1,8 @@
 (defn m-group-by [f coll]
   (reduce
-    (fn [m v] (update-in m [(f v)] concat [v]))
-    {}
-    coll))
+   (fn [m v] (update-in m [(f v)] concat [v]))
+   {}
+   coll))
 
 (= (m-group-by #(> % 5) #{1 3 6 8}) {false [1 3], true [6 8]})
 

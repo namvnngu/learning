@@ -3,8 +3,8 @@
     (loop [i 0
            v []]
       (if (= i c) v
-        (recur (inc i)
-               (conj v (x i) (y i)))))))
+          (recur (inc i)
+                 (conj v (x i) (y i)))))))
 
 (= (m-interleave [1 2 3] [:a :b :c]) '(1 :a 2 :b 3 :c))
 

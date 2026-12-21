@@ -2,8 +2,8 @@
   (let [fl (apply list fns)]
     (lazy-seq (cons v
                     (apply m-oscilrate
-                     ((peek fl) v)
-                     (concat (pop fl) (list (peek fl))))))))
+                           ((peek fl) v)
+                           (concat (pop fl) (list (peek fl))))))))
 
 (= (take 3 (m-oscilrate 3.14 int double)) [3.14 3 3.0])
 

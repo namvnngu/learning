@@ -1,8 +1,8 @@
-(defn m-zipmap [keys vals] 
-  (reduce 
-    (fn [m v] (assoc m (nth v 0) (nth v 1)))
-    {}
-    (map vector keys vals)))
+(defn m-zipmap [keys vals]
+  (reduce
+   (fn [m v] (assoc m (nth v 0) (nth v 1)))
+   {}
+   (map vector keys vals)))
 
 (= (m-zipmap [:a :b :c] [1 2 3]) {:a 1, :b 2, :c 3})
 

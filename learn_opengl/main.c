@@ -55,7 +55,8 @@ int main(void) {
     // build and compile shader program
     unsigned int shader_program = shader_create("shader.vs", "shader.fs");
 
-    // set up vertex_shader data (and buffer(s)) and configure vertex_shader attributes
+    // set up vertex_shader data (and buffer(s)) and configure vertex_shader
+    // attributes
     float vertices[] = {
         // positions        // colors
         0.5f,  -0.5f, 0.0f, 1.0f, 0.0f, 0.0f,  // bottom right
@@ -126,7 +127,7 @@ void process_input(GLFWwindow *window) {
 }
 
 unsigned int shader_create(const char *vertex_path, const char *fragment_path) {
-    // Reference: 
+    // Reference:
     //   Correct way to read a text file into a buffer in C
     //   https://stackoverflow.com/a/2029227
     FILE *vertex_fp = fopen(vertex_path, "r");
@@ -151,14 +152,14 @@ unsigned int shader_create(const char *vertex_path, const char *fragment_path) {
     fclose(fragment_fp);
 
     unsigned int vertex_shader = glCreateShader(GL_VERTEX_SHADER);
-    glShaderSource(vertex_shader, 1, (const char *const *)(&vertex_shader_source),
-                   NULL);
+    glShaderSource(vertex_shader, 1,
+                   (const char *const *)(&vertex_shader_source), NULL);
     glCompileShader(vertex_shader);
     shader_check_compile_errors(vertex_shader, "VERTEX");
 
     unsigned int fragment_shader = glCreateShader(GL_FRAGMENT_SHADER);
-    glShaderSource(fragment_shader, 1, (const char *const *)(&fragment_shader_source),
-                   NULL);
+    glShaderSource(fragment_shader, 1,
+                   (const char *const *)(&fragment_shader_source), NULL);
     glCompileShader(fragment_shader);
     shader_check_compile_errors(fragment_shader, "FRAGMENT");
 
