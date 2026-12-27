@@ -1,6 +1,6 @@
 CC       := cc
 CPPFLAGS :=
-CFLAGS   := -std=c99 -Wall -Wextra
+CFLAGS   := -std=c99 -Wall -Wextra -pedantic 
 CFLAGS   += -Ilib/glfw/include -Ilib/glad/include
 LDFLAGS  := -framework CoreVideo -framework IOKit -framework Cocoa -framework GLUT -framework OpenGL
 LDLIBS   :=
